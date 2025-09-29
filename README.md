@@ -1,99 +1,133 @@
-# Markdown Note-Taking App
+# 📝 Markdown Note-taking App
 
-A simple **Node.js + Express** application for uploading text/markdown files and rendering them as HTML.  
-Uploaded files are stored in the `uploads/` directory and can be read/rendered using dedicated routes.
+A simple **RESTful API** built with **Node.js + Express** that allows users to:
+- Upload and save notes in **Markdown** format
+- **Check grammar** of notes before saving
+- **List all saved notes**
+- **Render Markdown as HTML** in both API and browser UI
+
+This project demonstrates:
+- Handling file uploads in a REST API
+- Parsing and rendering Markdown using libraries
+- Grammar checking with an external tool or library
+- Serving a basic HTML UI alongside an API
 
 ---
 
 ## 🚀 Features
-- Upload `.txt` or `.md` files via HTTP routes.
-- Files are stored on disk in the `uploads/` folder.
-- Render uploaded markdown files into HTML.
-- Auto-creates `uploads/` directory if it doesn’t exist.
-- Modular routing (`/upload`, `/render`).
 
----
+- **Upload / Save Note**  
+  Upload a Markdown file or send raw Markdown text to save it.  
 
-## 🛠 Tech Stack
-- [Node.js](https://nodejs.org/)
-- [Express](https://expressjs.com/)
-- [Multer](https://github.com/expressjs/multer) (for file uploads)
-- [fs](https://nodejs.org/api/fs.html) (file system access)
+- **Grammar Check**  
+  Check grammar/spelling mistakes in a note.  
+
+- **List Notes**  
+  Retrieve all saved notes.  
+
+- **Render Note**  
+  Convert Markdown into **HTML** and return it through an endpoint or via the browser UI (`index.html`).  
 
 ---
 
 ## 📂 Project Structure
+
 ```
 
-project-root/
-│── server.js            # Main entry point
-│── routes/
-│    ├── uploads.route.js
-│    └── render.route.js
-│── controllers/
-│    ├── uploads.controller.js
-│    └── render.controller.js
-│── uploads/             # Uploaded files (auto-created)
-│── package.json
-│── README.md
+.
+├── uploads/                        # Stores uploaded markdown files
+├── routes/                         # Route definitions
+│   ├── uploads.route.js            # /upload routes
+│   ├── render.route.js             # /render routes
+│   ├── get.route.js                # / (list notes)
+│   └── grammar.route.js            # /grammar routes
+│
+├── controllers/                    # Route handlers (business logic)
+│   ├── uploads.controller.js       # Handles uploading & saving markdown notes
+│   ├── grammar.controller.js       # Handles grammar checking
+│   ├── render.controller.js        # Renders markdown as HTML
+│   └── get.controller.js           # Lists saved notes
+│
+├── middlewares/
+│   └── upload-disk.js              # File upload middleware (multer setup, etc.)
+│
+├── server.js                       # Express server entry point
+├── package.json
+└── index.html                      # Simple UI for interacting with the app
 
 ````
 
 ---
 
-## ⚡ Installation
-Clone the repository and install dependencies:
+## ⚙️ Installation
 
-```bash
-git clone https://github.com/your-username/markdown-note-taking-app.git
-cd markdown-note-taking-app
-npm install
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/markdown-note-app.git
+   cd markdown-note-app
 ````
 
----
+2. Install dependencies:
 
-## ▶️ Running the App
+   ```bash
+   npm install
+   ```
 
-Start the server:
+3. Start the server:
 
-```bash
-npm start
-```
+   ```bash
+   npm start
+   ```
 
-By default, the server runs at:
-
-```
-http://localhost:5000
-```
+   By default, the server runs on [http://localhost:5000](http://localhost:5000).
 
 ---
 
-## 📌 API Endpoints
+## 🛠️ API Endpoints
 
-### Upload a file
+### 1. Upload & Save a Note
 
-```
-POST /upload
-```
+**POST** `/upload`
+Upload a Markdown file (`multipart/form-data`) or raw Markdown text.
 
-* Uploads a `.txt` or `.md` file and stores it in `uploads/`.
+---
 
-### Render a file
+### 2. Grammar Check
 
-```
-GET /render/:id
-```
+**POST** `/grammar/:fileId`
+Choose which file which was uploaded previously you want to check its grammar
 
-* Reads the uploaded file by ID/filename and renders it as HTML.
+Response will include grammar suggestions and the original text.
 
+---
 
-## 📝 Notes
+### 3. List Notes
 
-* Uploaded files are saved with unique filenames to avoid collisions.
-* Ensure `uploads/` folder has write permissions.
-* You can change the port by setting the `PORT` environment variable:
+**GET** `/`
+Returns a list of saved Markdown notes.
 
-  ```bash
-  PORT=3000 npm start
-  ```
+---
 
+### 4. Render a Note
+
+**GET** `/render/:fileId`
+Returns the HTML version of a given Markdown note.
+
+---
+
+## 🌐 UI (`index.html`)
+
+A minimal web interface (`index.html`) is included for quick testing.
+It allows you to:
+
+* Upload Markdown notes
+* List saved notes
+* View rendered HTML
+
+Open `index.html` in a browser while the server is running.
+
+---
+
+## 📦 Environment Variables
+
+* `PORT` (optional): Port to run the server (default: `5000`).

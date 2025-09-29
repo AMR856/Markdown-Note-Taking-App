@@ -4,25 +4,152 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Upload Options</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2ff, #cce5ff);
+      color: #03396c;
+      align-items: center;
+      justify-content: center;
+      display: flex;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      color: #011f4b;
+    }
+
+    form {
+      margin-bottom: 2rem;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="file"],
+    input[type="text"] {
+      padding: 0.5rem;
+      border: 2px solid #b3d9ff;
+      border-radius: 8px;
+      background-color: #f7fbff;
+      cursor: pointer;
+      transition: border-color 0.3s;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    input[type="file"]:hover,
+    input[type="text"]:hover {
+      border-color: #3399ff;
+    }
+
+    button {
+      padding: 0.6rem 1.2rem;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(135deg, #3399ff, #005b96);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 91, 150, 0.3);
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #b3cde0;
+      margin: 2rem 0;
+    }
+  </style>
 </head>
 <body>
-  <h1>Upload a File</h1>
+  <div class="container">
+    <h1>Upload a File</h1>
 
-  <form action="http://localhost:5000/upload" method="POST" enctype="multipart/form-data">
-    <label for="myfile1">Choose a file:</label>
-    <input type="file" name="my-file" id="myfile1" required />
-    <br><br>
-    <button type="submit">Upload Memory</button>
-  </form>
+    <!-- Upload to Memory -->
+    <form action="http://localhost:5000/upload" method="POST" enctype="multipart/form-data">
+      <label for="myfile1">Choose a file:</label>
+      <input type="file" name="my-file" id="myfile1" required />
+      <br><br>
+      <button type="submit">Upload Memory</button>
+    </form>
 
-  <hr>
+    <hr>
 
-  <form action="http://localhost:5000/upload/disk" method="POST" enctype="multipart/form-data">
-    <label for="myfile2">Choose a file:</label>
-    <input type="file" name="my-file" id="myfile2" required />
-    <br><br>
-    <button type="submit">Upload to Disk</button>
-  </form>
+    <!-- Upload to Disk -->
+    <form action="http://localhost:5000/upload/disk" method="POST" enctype="multipart/form-data">
+      <label for="myfile2">Choose a file:</label>
+      <input type="file" name="my-file" id="myfile2" required />
+      <br><br>
+      <button type="submit">Upload to Disk</button>
+    </form>
 
+    <hr>
+
+    <!-- Render by ID -->
+    <div>
+      <label for="fileId">Enter File ID to Render:</label>
+      <input type="text" id="fileId" placeholder="Enter file ID..." required />
+      <br><br>
+      <button onclick="renderFile()">Render File</button>
+    </div>
+
+    <hr>
+
+    <div>
+      <label for="fileIdGrammar">Check Grammar</label>
+      <input type="text" id="fileIdGrammar" placeholder="Enter file ID..." required />
+      <br><br>
+      <button onclick="checkGrammar()">Check Grammar</button>
+    </div>
+
+    <hr>
+    <div>
+      <label>Get All Files:</label>
+      <br><br>
+      <button onclick="listFiles()">Get Files</button>
+    </div>
+  </div>
+
+  <script>
+    function renderFile() {
+      const fileId = document.getElementById("fileId").value.trim();
+      if (!fileId) {
+        alert("Please enter a file ID.");
+        return;
+      }
+
+      window.location.href = `http://localhost:5000/render/${fileId}`;
+    }
+    function listFiles() {
+      window.location.href = `http://localhost:5000/`;
+    }
+    function checkGrammar() {
+      const fileId = document.getElementById("fileIdGrammar").value.trim();
+      console.log(fileId);
+      if (!fileId) {
+        alert("Please enter a file ID.");
+        return;
+      }
+
+      window.location.href = `http://localhost:5000/grammar/${fileId}`;
+    }
+  </script>
 </body>
 </html>
