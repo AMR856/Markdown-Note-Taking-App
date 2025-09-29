@@ -65,7 +65,6 @@ This project demonstrates:
    ```bash
    git clone https://github.com/your-username/markdown-note-app.git
    cd markdown-note-app
-````
 
 2. Install dependencies:
 
@@ -81,7 +80,6 @@ This project demonstrates:
 
    By default, the server runs on [http://localhost:5000](http://localhost:5000).
 
----
 
 ## 🛠️ API Endpoints
 
